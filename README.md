@@ -8,8 +8,8 @@ This is a benchmarking application that demonstrates and compares spatial search
 
 **Key Features**:
 - Interactive search by city name or coordinates
-- Real-time performance benchmarking
-- Visual comparison of Ball Tree vs. KD-Tree algorithms
+- Real time performance benchmarking
+- Visual comparison of Ball Tree vs KD-Tree algorithms
 - Comprehensive dataset of U.S. cities with synthetic augmentation
 
 ## Prerequisites
@@ -74,17 +74,17 @@ The Node.js server will automatically initialize the Python service with city da
 ### Frontend Architecture
 
 **Framework**: React with TypeScript
-- **Routing**: Wouter for lightweight client-side routing
-- **State Management**: TanStack Query (React Query) for server state
-- **UI Library**: shadcn/ui components built on Radix UI primitives
+- **Routing**: Wouter for routing
+- **State Management**: TanStack Query (which was known as React Query) for server state
+- **UI Library**: shadcn/ui components built on Radix UI
 - **Build Tool**: Vite for fast development and optimized production builds
 
 **Key Frontend Components**:
 - `SearchPanel`: User input for city/coordinate search with autocomplete
-- `ResultsTable`: Display k-nearest cities with distance metrics
+- `ResultsTable`: Display k nearest cities with distance metrics
 - `BenchmarkDashboard`: Performance metrics visualization
 - `AlgorithmExplanation`: Educational content explaining both algorithms
-- `PerformanceChart`: Recharts-based visualizations for algorithm comparison
+- `PerformanceChart`: Recharts based visualizations for algorithm comparison
 
 ### Backend Architecture
 
@@ -96,10 +96,10 @@ The Node.js server will automatically initialize the Python service with city da
 - **Production**: Compiled JavaScript with esbuild
 - **Role**: Handles data loading, routes API requests, and proxies algorithm calls to Python service
 
-**Python Algorithms Service (Flask)**:
+**Python Algorithms Service**:
 - **Runtime**: Python 3.8+ with Flask
 - **Location**: `python_api/app.py`
-- **Port**: 5001 (default)
+- **Port**: 5001 (this is the default)
 - **Role**: Implements and executes all spatial search algorithms
 
 **Data Layer**:
@@ -118,15 +118,15 @@ The Node.js server will automatically initialize the Python service with city da
 2. **KD-Tree Spatial Index** (`python_algorithms/kd_tree.py`):
    - Build Time: O(N log N)
    - Query Time: O(log N) average case
-   - Uses 3D unit-sphere coordinates for meaningful Euclidean splits
-   - Best-first search with priority queue for optimal pruning
+   - Uses 3D unit sphere coordinates for meaningful Euclidean splits
+   - Best first search with priority queue for optimal pruning
 
 3. **Haversine Distance** (`python_algorithms/haversine.py`):
-   - Great-circle distance calculation for geographic coordinates
-   - Double-precision floating-point for accuracy
+   - Great circle distance calculation for geographic coordinates
+   - Double precision floating point for accuracy
 
 4. **Max Heap** (`python_algorithms/max_heap.py`):
-   - Custom max-heap implementation for tracking k-nearest neighbors
+   - Custom max heap implementation for tracking k-nearest neighbors
 
 **Data Generation**:
 - Primary source: BRIDGES U.S. Cities API (28,743 real cities)
@@ -157,25 +157,7 @@ The Node.js server will automatically initialize the Python service with city da
 - **Forms**: React Hook Form with Zod validation via `@hookform/resolvers`
 - **Styling**: Tailwind CSS, class-variance-authority, clsx
 - **Development**: Vite, tsx, esbuild, TypeScript
-- **Database (configured but unused)**: Drizzle ORM, @neondatabase/serverless
 
 **Python Packages**:
 - **Flask**: Web framework for the algorithms API
-- **flask-cors**: CORS support for cross-origin requests
-
-**Development Tools**:
-- PostCSS with Tailwind and Autoprefixer
-- TypeScript strict mode with path aliases
-- Cross-platform environment variable support via cross-env
-
-**Build Process**:
-- Development: Vite dev server with HMR, Express backend via tsx, Python Flask service
-- Production: Vite builds client to `dist/public`, esbuild bundles server to `dist/index.js`
-- Static assets served from compiled output
-
-**Performance Considerations**:
-- Dataset loaded once at Node.js server startup
-- Python algorithms service initialized with city data on first request
-- Query results cached client-side via React Query
-- Benchmark data computed on-demand but cached for reuse
-- Stateless server design allows horizontal scaling
+- **flask-cors**: CORS support for cross origin requests
