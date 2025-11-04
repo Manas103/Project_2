@@ -3,8 +3,8 @@ import time
 from typing import List, Dict, Optional, Tuple
 from dataclasses import dataclass
 
-from haversine import haversine_distance, km_to_miles
-from max_heap import MaxHeap
+from .haversine import haversine_distance, km_to_miles
+from .max_heap import MaxHeap
 
 @dataclass
 class Point3D:
